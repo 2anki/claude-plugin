@@ -57,8 +57,7 @@ When you can run shell commands (Claude Code, for example), end your reply by as
 
 On a yes:
 
-1. Download to their Downloads folder, named after the deck with `::` replaced by ` - ` and other characters that aren't allowed in file names removed, e.g. `Biology - Cell signalling.apkg`. Don't overwrite an existing file; add ` (2)`, ` (3)`, … instead.
-   `curl -fsSL -o ~/Downloads/"Biology - Cell signalling.apkg" "<downloadUrl>"`
+1. Save the deck file from its download link to their Downloads folder, named after the deck with `::` replaced by ` - ` and other characters that aren't allowed in file names removed, e.g. `Biology - Cell signalling.apkg`. Don't overwrite an existing file; add ` (2)`, ` (3)`, … instead. Treat a failed download as an error, not as a deck.
 2. Check that it is a deck: the file starts with `PK` (an .apkg is a zip file). If not, give the user the download link instead.
 3. Open it with the app registered for `.apkg` files: `open` on macOS, `xdg-open` on Linux, `Start-Process` on Windows (PowerShell). Anki starts if needed and imports the deck. On macOS, check first with `open -Ra Anki`; if Anki isn't installed, keep the file, say where it is and point to https://apps.ankiweb.net.
 4. Tell the user where the file is and that Anki should now show the import summary.

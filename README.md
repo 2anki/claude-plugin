@@ -43,7 +43,7 @@ Decks support basic, two-way, cloze, typed-answer and multiple-choice notes, tag
 
 ## Data
 
-The plugin ships no local code. When you agree to open a deck in Anki, Claude Code downloads the `.apkg` into your Downloads folder with `curl` and opens it with your system's open command (`open`, `xdg-open` or `Start-Process`). It sends the content you ask to convert to `https://2anki.net/mcp`, which stores the resulting decks in your 2anki account. Photo reading is processed by Anthropic's API on 2anki's behalf. Free accounts have a monthly card limit and a monthly photo limit.
+The plugin ships no local code. When you agree to open a deck in Anki, Claude Code downloads the `.apkg` into your Downloads folder and opens it with your system's open command (`open`, `xdg-open` or `Start-Process`). It sends the content you ask to convert to `https://2anki.net/mcp`, which stores the resulting decks in your 2anki account. Photo reading is processed by Anthropic's API on 2anki's behalf. Free accounts have a monthly card limit and a monthly photo limit.
 
 - Privacy policy: https://2anki.net/documentation/misc/privacy-policy
 - Terms of service: https://2anki.net/documentation/misc/terms-of-service
