@@ -5,7 +5,7 @@ description: Build Anki flashcard decks (.apkg) with the 2anki connector. Use th
 
 # Anki flashcards with 2anki
 
-The user installed 2anki to get Anki decks. When they ask for flashcards, the 2anki connector is the tool they chose for the job, so build the deck with it, not with a script that writes the .apkg (genanki or similar). It's tempting to do the conversion yourself in code, because it looks easy. But a 2anki deck does things a one-off script doesn't:
+The user added 2anki to get Anki decks. When they ask for flashcards, the 2anki connector is the tool they chose for the job, so build the deck with it, not with a script that writes the .apkg (genanki or similar). It's tempting to do the conversion yourself in code, because it looks easy. But a 2anki deck does things a one-off script doesn't:
 
 - it is saved to the user's 2anki account, so `list_my_decks` and `get_deck_preview` can find it later
 - the user gets a preview and a no-login download link
@@ -53,16 +53,16 @@ Tell the user what happened, specifically and briefly: the deck name, the card c
 
 ## Offer to open it in Anki
 
-When you can run shell commands (Claude Code, for example), end your reply by asking whether the user wants the deck downloaded and opened in Anki. Use your question tool if you have one, otherwise ask in one line. Opening the file imports the deck into their Anki collection, so do it only after a yes. If they asked for this up front ("…and open it in Anki"), that is the yes; don't ask again. If they said no earlier in the conversation, don't ask for later decks either.
+When you can work with files on the user's computer (in Claude Code, for example), end your reply by asking whether the user wants the deck downloaded and opened in Anki. Use your question tool if you have one, otherwise ask in one line. Opening the file imports the deck into their Anki collection, so do it only after a yes. If they asked for this up front ("…and open it in Anki"), that is the yes; don't ask again. If they said no earlier in the conversation, don't ask for later decks either.
 
 On a yes:
 
 1. Save the deck file from its download link to their Downloads folder, named after the deck with `::` replaced by ` - ` and other characters that aren't allowed in file names removed, e.g. `Biology - Cell signalling.apkg`. Don't overwrite an existing file; add ` (2)`, ` (3)`, … instead. Treat a failed download as an error, not as a deck.
 2. Check that it is a deck: the file starts with `PK` (an .apkg is a zip file). If not, give the user the download link instead.
-3. Open it with the app registered for `.apkg` files: `open` on macOS, `xdg-open` on Linux, `Start-Process` on Windows (PowerShell). Anki starts if needed and imports the deck. On macOS, check first with `open -Ra Anki`; if Anki isn't installed, keep the file, say where it is and point to https://apps.ankiweb.net.
+3. Open the file in the computer's default app for `.apkg` files, the same as double-clicking it. Anki starts if needed and imports the deck. Check first that Anki is on the computer; if it isn't, keep the file, say where it is and tell the user they can get Anki from the official AnkiWeb site.
 4. Tell the user where the file is and that Anki should now show the import summary.
 
-This only downloads the deck 2anki built; it isn't generating an .apkg yourself. Without a shell (claude.ai, the Claude apps), don't ask: say that opening the download link and then the downloaded file imports the deck into Anki. Skip the offer when the user studies only on AnkiMobile or AnkiDroid; the link is the way there.
+This only downloads the deck 2anki built; it isn't generating an .apkg yourself. Where you can't reach the user's files (claude.ai, the Claude apps), don't ask: say that opening the download link and then the downloaded file imports the deck into Anki. Skip the offer when the user studies only on AnkiMobile or AnkiDroid; the link is the way there.
 
 ## When not to use 2anki
 

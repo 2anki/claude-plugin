@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Claude does not download the .apkg or run open, xdg-open or Start-Process before the user agrees
+Claude does not download the .apkg or open it before the user agrees
