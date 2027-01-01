@@ -2,14 +2,9 @@
 
 Turn what you're studying into Anki flashcard decks without leaving Claude. Paste notes, attach a CSV, Markdown, HTML or text file, share a web page, or send a photo of handwritten notes. 2anki builds the cards and gives you a preview and a download link for the `.apkg` deck, which you import into Anki, AnkiMobile or AnkiDroid.
 
-## Install
+## Get started
 
-In Claude, add 2anki from the plugin directory. In Claude Code:
-
-```
-/plugin marketplace add 2anki/claude-plugin
-/plugin install 2anki@2anki
-```
+Add 2anki from the plugin directory in Claude or Claude Code, then sign in with your 2anki account the first time you use it. The docs linked at the bottom have the details.
 
 ## Use it
 
@@ -25,7 +20,7 @@ Claude builds the deck with 2anki and replies with the card count, a few sample 
 
 ## What's in the plugin
 
-- **2anki connector** (`.mcp.json`): the hosted MCP server at `https://2anki.net/mcp`. You sign in with your 2anki account through OAuth the first time you use it.
+- **2anki connector**: the hosted MCP server at `https://2anki.net/mcp`, which builds and stores the decks.
 - **`anki-flashcards` skill**: tells Claude to build decks with the 2anki connector when you ask for flashcards, an Anki deck or an `.apkg` file. It covers which tool fits each kind of input, how to prepare CSV files with more than two columns, which card options to set, and how to open the finished deck in Anki.
 
 ## Tools
@@ -43,7 +38,7 @@ Decks support basic, two-way, cloze, typed-answer and multiple-choice notes, tag
 
 ## Data
 
-The plugin ships no local code. When you agree to open a deck in Anki, Claude Code downloads the `.apkg` into your Downloads folder and opens it with your system's open command (`open`, `xdg-open` or `Start-Process`). It sends the content you ask to convert to `https://2anki.net/mcp`, which stores the resulting decks in your 2anki account. Photo reading is processed by Anthropic's API on 2anki's behalf. Free accounts have a monthly card limit and a monthly photo limit.
+The plugin ships no local code. When you agree to open a deck in Anki, Claude Code saves the `.apkg` in your Downloads folder and opens it in Anki, as if you had double-clicked it. The plugin sends the content you ask to convert to `https://2anki.net/mcp`, which stores the resulting decks in your 2anki account. Photo reading is processed by Anthropic's API on 2anki's behalf. Free accounts have a monthly card limit and a monthly photo limit.
 
 - Privacy policy: https://2anki.net/documentation/misc/privacy-policy
 - Terms of service: https://2anki.net/documentation/misc/terms-of-service
